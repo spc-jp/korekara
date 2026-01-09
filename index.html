@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>「これからを話す会」ご案内</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* ボタンの選択状態用 */
+        .interest-btn.active {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            color: #2563eb;
+        }
+        /* モーダル用スタイル */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 50;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        .modal.show {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-800">
+
+    <!-- Hero Section -->
+    <header class="relative bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-0 left-0 w-64 h-64 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
+            <div class="absolute bottom-0 right-0 w-64 h-64 bg-indigo-400 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 py-20 relative z-10 text-center">
+            <p class="text-blue-200 font-semibold tracking-widest mb-4 animate-fade-in">CASIO販売店の皆様へ</p>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                これからを話す会
+            </h1>
+            <p class="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto font-light leading-relaxed">
+                ご縁を大切に、未来のヒントを共有する。<br class="hidden md:block">
+                2026年、新たな一歩を共に見出しませんか。
+            </p>
+            <div class="mt-10 flex flex-col md:flex-row justify-center gap-4">
+                <span class="bg-white/10 backdrop-blur-md px-6 py-3 rounded-full text-sm border border-white/20">
+                    📅 2026年2月 開催予定
+                </span>
+                <span class="bg-white/10 backdrop-blur-md px-6 py-3 rounded-full text-sm border border-white/20">
+                    ⏱ 120分程度のオンライン交流
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Message Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="text-center md:text-left">
+                <h2 class="text-2xl font-bold mb-8 text-blue-900 text-center">ご無沙汰をしております。</h2>
+                <div class="space-y-6 text-slate-600 leading-loose text-lg">
+                    <p>CASIO時代に大変お世話になりました、松本です。</p>
+                    <p>2026年もどうぞよろしくお願いいたします。</p>
+                    <p>
+                        最近なかなかゆっくりお話しする機会がありませんが、以前CASIOを通じてご一緒させていただいたご縁もあり、このたび企画案をいただきましたので、ご案内をさせていただくことになりました。
+                    </p>
+                    <p>
+                        久しぶりに販売店様同士で、「これから」を気軽に語り合える場を持てたらと考えております。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">会のコンセプト</h2>
+                <p class="text-slate-500">堅苦しい準備は不要。リラックスした雰囲気で近況をシェアします。</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-6">
+                        <i data-lucide="message-circle" class="text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">最近の企業活動</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">現在の取り組みや注力している領域をざっくばらんにご紹介。</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-6">
+                        <i data-lucide="users" class="text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">顧客対応のヒント</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">既存ユーザー様へのリプレースや重ね売り活動の工夫を共有。</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-6">
+                        <i data-lucide="calendar" class="text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">新規開拓の知恵</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">新たな市場を切り拓くためのユニークな施策をキャッチアップ。</p>
+                </div>
+            </div>
+
+            <div class="mt-12 max-w-3xl mx-auto bg-blue-900 text-white p-8 rounded-2xl shadow-xl flex items-center gap-6">
+                <div class="hidden sm:block">
+                    <div class="bg-white/20 p-3 rounded-full">
+                        <i data-lucide="chevron-right"></i>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-blue-200 text-xl mb-2 font-bold tracking-wider">PLUS ALPHA</p>
+                    <p class="leading-relaxed text-lg">
+                        自社開発のソフトやサービス、独自の施策など、差し支えない範囲で共有いただければ幸いです。お互いの「気づき」につながる時間にしましょう。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP Form Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="bg-slate-50 border border-slate-200 rounded-3xl overflow-hidden shadow-2xl">
+                <div class="bg-blue-600 text-white p-8 text-center">
+                    <h2 class="text-2xl font-bold mb-2">参加のご希望・アンケート</h2>
+                    <p class="text-blue-100 text-sm">皆様のご希望をもとに日時を調整させていただきます。</p>
+                </div>
+
+                <form id="gatheringForm" class="p-8 space-y-8">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">ご都合の良い時期</label>
+                            <select id="period" required class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                                <option value="">選択してください</option>
+                                <option value="月初">2月 月初</option>
+                                <option value="月中">2月 月中</option>
+                                <option value="月末">2月 月末</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">ご都合の良い曜日</label>
+                            <input id="day" type="text" placeholder="例：水曜日、平日ならいつでも" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">ご都合の良い開始時間</label>
+                        <input id="time" type="text" placeholder="例：10:00開始、16:00以降など" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-4">現時点での参加意向</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <button type="button" onclick="setInterest('参加できそう', this)" class="interest-btn active py-3 px-4 rounded-xl border-2 transition-all font-bold border-slate-200 text-slate-500 hover:border-slate-300">
+                                参加できそう
+                            </button>
+                            <button type="button" onclick="setInterest('未定（調整次第）', this)" class="interest-btn py-3 px-4 rounded-xl border-2 transition-all font-bold border-slate-200 text-slate-500 hover:border-slate-300">
+                                未定（調整次第）
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">メッセージ・ご要望</label>
+                        <textarea id="comment" rows="4" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="何かございましたらお気軽にご入力ください。"></textarea>
+                    </div>
+
+                    <div class="space-y-4">
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-200 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-1 active:scale-95">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            回答内容を確認・送信する
+                        </button>
+                        <p class="text-center text-xs text-slate-400">
+                            ※次の画面で送信方法（メールソフト、Gmailなど）を選べます。
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Send Options -->
+    <div id="sendOptionsModal" class="modal">
+        <div class="bg-white p-8 rounded-3xl max-w-lg w-full mx-4 shadow-2xl relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <h3 class="text-xl font-bold mb-6 text-center text-slate-800">送信方法を選んでください</h3>
+            
+            <div class="space-y-4">
+                <!-- Option 1: Default Mailer -->
+                <button onclick="sendViaDefault()" class="w-full flex items-center p-4 border-2 border-slate-100 hover:border-blue-500 hover:bg-blue-50 rounded-2xl transition-all group text-left">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center flex-shrink-0 mr-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-lucide="mail" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-800">メールソフトで送る</p>
+                        <p class="text-xs text-slate-500">Outlook, Macメールなど設定済みの方</p>
+                    </div>
+                </button>
+
+                <!-- Option 2: Gmail -->
+                <button onclick="sendViaGmail()" class="w-full flex items-center p-4 border-2 border-slate-100 hover:border-red-500 hover:bg-red-50 rounded-2xl transition-all group text-left">
+                    <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center flex-shrink-0 mr-4 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                        <i data-lucide="mail-plus" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-800">Gmailで送る</p>
+                        <p class="text-xs text-slate-500">ブラウザでGmailをお使いの方</p>
+                    </div>
+                </button>
+
+                <!-- Option 3: Copy Text -->
+                <div class="border-t border-slate-100 my-4 pt-4">
+                    <p class="text-sm font-bold text-slate-600 mb-2 pl-1">うまくいかない場合は...</p>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <p class="text-xs text-slate-500 mb-2">以下の本文をコピーして、使い慣れたメール等の本文に貼り付けて spc@smileplusctg.com までお送りください。</p>
+                        <textarea id="manualBody" rows="4" readonly class="w-full bg-white border border-slate-200 rounded p-2 text-xs mb-2 focus:ring-2 focus:ring-blue-500 outline-none" onClick="this.select()"></textarea>
+                        <button onclick="copyToClipboard()" id="copyBtn" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2 rounded-lg text-sm transition-colors">
+                            本文をコピーする
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-slate-900 text-slate-400 text-center">
+        <div class="container mx-auto px-6">
+            <p class="mb-4 text-white font-bold uppercase tracking-widest text-sm">これからを話す会</p>
+            <p class="text-sm">お互いの活動を知り、未来へのヒントを共有する時間。ご参加を心よりお待ちしております。</p>
+            <p class="mt-8 text-xs opacity-50">&copy; 2026 Matsumoto. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // アイコンの初期化
+        lucide.createIcons();
+
+        // 参加意向の管理
+        let currentInterest = '参加できそう';
+        function setInterest(value, btn) {
+            currentInterest = value;
+            document.querySelectorAll('.interest-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        // 状態保持用
+        let emailData = {
+            to: "spc@smileplusctg.com",
+            subject: "【参加希望】「これからを話す会」アンケート回答",
+            body: ""
+        };
+
+        // フォーム送信時（モーダルを開く）
+        document.getElementById('gatheringForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const period = document.getElementById('period').value;
+            const day = document.getElementById('day').value || "記入なし";
+            const time = document.getElementById('time').value || "記入なし";
+            const comment = document.getElementById('comment').value || "特になし";
+
+            emailData.body = `「これからを話す会」アンケート回答内容
+
+■ご都合の良い時期：
+${period}
+
+■ご都合の良い曜日：
+${day}
+
+■ご都合の良い開始時間：
+${time}
+
+■現時点での参加意向：
+${currentInterest}
+
+■メッセージ・ご要望：
+${comment}
+
+--------------------------------------------------
+※このメールを送信して回答を完了してください。`;
+
+            // モーダルのテキストエリアにセット
+            document.getElementById('manualBody').value = emailData.body;
+            
+            // モーダル表示
+            document.getElementById('sendOptionsModal').classList.add('show');
+            lucide.createIcons(); // モーダル内のアイコン再描画
+        });
+
+        // モーダルを閉じる
+        function closeModal() {
+            document.getElementById('sendOptionsModal').classList.remove('show');
+        }
+
+        // 1. 標準メーラーで送信
+        function sendViaDefault() {
+            const mailtoUrl = `mailto:${emailData.to}?subject=${encodeURIComponent(emailData.subject)}&body=${encodeURIComponent(emailData.body)}`;
+            window.location.href = mailtoUrl;
+        }
+
+        // 2. Gmailで送信
+        function sendViaGmail() {
+            // Gmail作成画面のURL (PC/SP両対応)
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailData.to}&su=${encodeURIComponent(emailData.subject)}&body=${encodeURIComponent(emailData.body)}`;
+            window.open(gmailUrl, '_blank');
+        }
+
+        // 3. クリップボードにコピー（修正版）
+        function copyToClipboard() {
+            const copyText = document.getElementById("manualBody");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); // モバイル対応
+
+            // 成功時のUI更新を行う内部関数
+            const showSuccess = () => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'コピーしました！';
+                btn.classList.add('bg-green-500', 'text-white');
+                setTimeout(() => {
+                    btn.textContent = '本文をコピーする';
+                    btn.classList.remove('bg-green-500', 'text-white');
+                }, 2000);
+            };
+
+            // 互換モード（execCommand）でコピーする内部関数
+            const fallbackCopy = () => {
+                try {
+                    const successful = document.execCommand('copy');
+                    if (successful) {
+                        showSuccess();
+                    } else {
+                        alert("自動コピーがブロックされました。テキストを選択して手動でコピーしてください。");
+                    }
+                } catch (err) {
+                    console.error('Fallback copy failed', err);
+                    alert("コピーに失敗しました。");
+                }
+            };
+
+            // 最新のAPIが使えるかチェック
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(copyText.value)
+                    .then(showSuccess)
+                    .catch(err => {
+                        // 権限エラーなどで失敗した場合、即座に互換モードへ
+                        console.warn("Clipboard API failed, trying fallback...", err);
+                        fallbackCopy();
+                    });
+            } else {
+                // APIがない場合は最初から互換モード
+                fallbackCopy();
+            }
+        }
+    </script>
+</body>
+</html>
